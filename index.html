@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ancrage — Espace bien-être pour hommes au Canada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-dark:#081525;
+    --bg-dark-2:#112238;
+    --bg-light:#eaf2fb;
+    --bg-light-2:#d7e7f9;
+    --blue:#2f7dee;
+    --blue-soft:#6aa6f5;
+    --cyan:#12b7c4;
+    --cyan-deep:#0c6b74;
+    --text-light:#eef4fb;
+    --text-dim:#a9c0d9;
+    --text-dark:#0f2033;
+    --text-dark-dim:#4d6480;
+    --orange:#ff6a1a;
+    --orange-deep:#c8420a;
+    --orange-light:#ffb37a;
+    --radius:14px;
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg-dark);
+    color:var(--text-light);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0 0 .5em 0;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .wrap-wide{max-width:1900px;}
+  ::selection{background:var(--blue);color:var(--text-dark);}
+  :focus-visible{outline:2px solid var(--blue-soft);outline-offset:3px;}
+
+  /* Dynamic touches */
+  .scroll-progress{
+    position:fixed;top:0;left:0;height:3px;width:0%;z-index:300;
+    background:linear-gradient(90deg, var(--orange) 0%, #ffd166 50%, var(--blue) 100%);
+    transition:width .12s linear;
+  }
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:100;
+    background:rgba(200,66,10,0.88);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:9px 24px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{
+    font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;
+    display:flex;align-items:center;gap:8px;color:#fff;
+  }
+  .logo-mark{flex-shrink:0;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.15));width:24px;height:21px;}
+  .logo-word{
+    font-family:'Fraunces',serif;
+    font-optical-sizing:auto;
+    font-style:italic;
+    font-weight:600;
+    font-size:1.2rem;
+    letter-spacing:-0.02em;
+    background:linear-gradient(100deg,#fff 0%,#ffe1b0 50%,#fff 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 7s ease-in-out infinite;
+  }
+  nav.links{
+    display:flex;flex-direction:column;gap:0;list-style:none;margin:0;padding:8px 0;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--orange-deep);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+    border-bottom:1px solid rgba(255,255,255,0.15);
+  }
+  nav.links.open{max-height:560px;}
+  nav.links > li > a{
+    text-decoration:none;color:rgba(255,255,255,0.88);font-size:.95rem;font-weight:500;
+    padding:14px 24px;display:block;border-top:1px solid rgba(255,255,255,0.12);
+    transition:background .15s, color .15s;
+  }
+  nav.links > li > a:hover{background:rgba(255,255,255,0.08);color:#fff;}
+  .nav-toggle{
+    display:flex;flex-direction:column;justify-content:center;gap:4px;
+    background:none;border:none;cursor:pointer;padding:4px;
+  }
+  .nav-toggle span{
+    display:block;width:22px;height:2px;border-radius:2px;background:#fff;
+    transition:transform .25s ease, opacity .2s ease;
+  }
+  .nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+  @media (min-width:761px){
+    nav.links{left:auto;right:24px;width:240px;border-radius:0 0 14px 14px;}
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;padding:96px 24px 110px;overflow:hidden;
+    background:radial-gradient(120% 100% at 50% -10%, #ff8a3d 0%, #e05a12 45%, #7a2b06 100%);
+  }
+  .hero .eyebrow{color:#fff5e6;}
+  .hero-blob{
+    position:absolute;border-radius:50%;filter:blur(70px);opacity:.5;z-index:0;
+    animation:drift 16s ease-in-out infinite alternate;
+  }
+  .hero-blob.b1{width:420px;height:420px;background:#ffd166;top:-140px;left:-120px;}
+  .hero-blob.b2{width:360px;height:360px;background:var(--cyan);bottom:-160px;right:-100px;opacity:.35;animation-duration:20s;animation-delay:-4s;}
+  .hero-blob.b3{width:260px;height:260px;background:#fff1d6;top:40%;left:55%;opacity:.25;animation-duration:24s;animation-delay:-8s;}
+  @keyframes drift{
+    0%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(40px,-30px) scale(1.08);}
+    100%{transform:translate(-30px,20px) scale(0.96);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .hero-blob{animation:none;}
+  }
+  .hero-inner{
+    position:relative;z-index:1;
+    max-width:var(--maxw);margin:0 auto;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+  }
+  .hero-wave{display:block;width:100%;height:auto;position:relative;margin-top:-6px;z-index:1;}
+  @media (max-width:860px){.hero-inner{grid-template-columns:1fr;}}
+  .eyebrow{
+    text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;
+    color:var(--blue-soft);font-weight:600;margin-bottom:18px;display:block;
+  }
+  .hero h1{font-size:clamp(2.1rem,4.2vw,3.4rem);color:var(--text-light);}
+  .grad-text{
+    background:linear-gradient(100deg, #fff5e6 0%, #ffd166 50%, #fff 100%);
+    background-size:200% auto;
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:gradShift 6s ease-in-out infinite;
+  }
+  @keyframes gradShift{
+    0%,100%{background-position:0% center;}
+    50%{background-position:100% center;}
+  }
+  .hero p.lede{color:rgba(255,255,255,0.88);font-size:1.08rem;max-width:46ch;margin-bottom:32px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:13px 24px;border-radius:999px;text-decoration:none;
+    font-weight:600;font-size:.95rem;cursor:pointer;border:none;
+    transition:transform .15s ease, background .2s ease;
+    font-family:'Inter',sans-serif;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--blue);color:#ffffff;}
+  .btn-primary:hover{background:var(--blue-soft);}
+  .btn-outline{background:transparent;color:var(--text-light);border:1px solid rgba(244,241,234,0.3);}
+  .btn-outline:hover{border-color:var(--text-light);}
+
+  /* Clock navigation — Ancrage au centre, sections tout autour */
+  .clock-wrap{
+    position:relative;width:420px;height:420px;margin:0 auto;
+  }
+  @media (max-width:860px){ .clock-wrap{width:340px;height:340px;} }
+  @media (max-width:480px){ .clock-wrap{width:270px;height:270px;} }
+
+  .clock-ring{
+    position:absolute;inset:0;border-radius:50%;
+    border:1px dashed rgba(255,255,255,0.28);
+  }
+  .clock-ring.ring-outer{animation:spin 70s linear infinite;}
+  .clock-ring.ring-inner{
+    inset:36px;border-style:solid;border-color:rgba(255,255,255,0.14);
+    animation:spinReverse 90s linear infinite;
+  }
+  @media (max-width:480px){ .clock-ring.ring-inner{inset:22px;} }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  @keyframes spinReverse{to{transform:rotate(-360deg);}}
+
+  .clock-tick{
+    position:absolute;top:50%;left:50%;width:2px;height:10px;
+    background:rgba(255,255,255,0.35);transform-origin:50% 210px;
+  }
+  @media (max-width:860px){ .clock-tick{transform-origin:50% 170px;} }
+  @media (max-width:480px){ .clock-tick{transform-origin:50% 135px;} }
+
+  .clock-center{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    width:150px;height:150px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--cyan) 0%, var(--blue) 70%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+    box-shadow:0 0 70px rgba(47,125,238,0.45);
+    animation:breathe 8s ease-in-out infinite;
+    text-align:center;z-index:2;
+  }
+  @media (max-width:480px){ .clock-center{width:112px;height:112px;} }
+  .clock-title{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:600;
+    font-size:1.35rem;color:#fff;letter-spacing:-0.01em;
+  }
+  @media (max-width:480px){ .clock-title{font-size:1.05rem;} }
+  .clock-phase{font-size:.72rem;color:rgba(255,255,255,0.85);}
+
+  .clock-items{position:absolute;inset:0;z-index:3;}
+  .clock-item{
+    position:absolute;top:50%;left:50%;
+    display:flex;align-items:center;justify-content:center;
+    width:14px;height:14px;padding:0;overflow:hidden;
+    border-radius:999px;font-size:.78rem;font-weight:600;white-space:nowrap;
+    background:#fff;color:transparent;text-decoration:none;
+    border:1px solid rgba(255,255,255,0.6);backdrop-filter:blur(4px);
+    max-width:14px;
+    transition:max-width .3s ease, padding .3s ease, background .2s ease, color .2s ease;
+  }
+  .clock-item:hover, .clock-item:focus-visible{
+    max-width:220px;width:auto;height:auto;padding:8px 15px;
+    background:#fff;color:var(--orange-deep);border-color:#fff;
+  }
+  @media (max-width:480px){ .clock-item:hover, .clock-item:focus-visible{padding:6px 11px;font-size:.68rem;} }
+
+  @keyframes breathe{
+    0%,100%{transform:translate(-50%,-50%) scale(1);}
+    50%{transform:translate(-50%,-50%) scale(1.12);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .clock-center, .clock-ring{animation:none;}
+  }
+
+
+  /* Scroll reveal */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+  }
+
+  /* SECTION generic */
+  section{padding:88px 0;}
+  .section-light{background:var(--bg-light);color:var(--text-dark);}
+  .section-light h2, .section-light h3{color:var(--text-dark);}
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head .eyebrow{color:var(--blue);}
+  .section-light .eyebrow{color:#1c5fc9;}
+  .section-head p{color:var(--text-dim);}
+  .section-light .section-head p{color:var(--text-dark-dim);}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.3rem);}
+
+  /* GALLERY */
+  .gallery-grid{
+    display:grid;grid-template-columns:repeat(5,1fr);gap:12px;
+  }
+  @media (max-width:900px){.gallery-grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:560px){.gallery-grid{grid-template-columns:repeat(2,1fr);}}
+  .gallery-grid figure{
+    margin:0;overflow:hidden;border-radius:10px;aspect-ratio:1/1;cursor:pointer;
+    position:relative;background:var(--bg-light-2);
+  }
+  .gallery-grid img{
+    width:100%;height:100%;object-fit:cover;transition:transform .5s ease;
+  }
+  .gallery-grid figure:hover img{transform:scale(1.08);}
+  .gallery-grid figure::after{
+    content:attr(data-label);position:absolute;left:0;right:0;bottom:0;
+    padding:8px 10px;font-size:.7rem;color:#fff;
+    background:linear-gradient(to top, rgba(0,0,0,.55), transparent);
+    opacity:0;transition:opacity .25s;
+  }
+  .gallery-grid figure:hover::after{opacity:1;}
+
+  .lightbox{
+    position:fixed;inset:0;background:rgba(10,14,12,0.92);z-index:200;
+    display:none;align-items:center;justify-content:center;padding:32px;
+  }
+  .lightbox.open{display:flex;}
+  .lightbox img{max-height:82vh;border-radius:8px;}
+  .lightbox-close{
+    position:absolute;top:24px;right:28px;background:none;border:none;
+    color:#fff;font-size:2rem;cursor:pointer;line-height:1;
+  }
+  .lightbox-caption{
+    position:absolute;bottom:28px;left:0;right:0;text-align:center;color:#eee;font-size:.9rem;
+  }
+
+  /* CHAT */
+  .chat-layout{display:grid;grid-template-columns:1fr 320px;gap:32px;}
+  @media (max-width:860px){.chat-layout{grid-template-columns:1fr;}}
+  .chat-box{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.08);
+    border-radius:var(--radius);display:flex;flex-direction:column;height:480px;overflow:hidden;
+  }
+  .chat-head{
+    padding:16px 20px;border-bottom:1px solid rgba(244,241,234,0.08);
+    display:flex;align-items:center;gap:10px;font-size:.9rem;color:var(--text-dim);
+  }
+  .chat-head .live-dot{width:8px;height:8px;border-radius:50%;background:#37c6e0;box-shadow:0 0 0 3px rgba(55,198,224,0.28);}
+  .chat-messages{flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:12px;}
+  .msg{max-width:78%;padding:11px 15px;border-radius:14px;font-size:.92rem;}
+  .msg.me{align-self:flex-end;background:var(--blue);color:#ffffff;border-bottom-right-radius:4px;}
+  .msg.other{align-self:flex-start;background:#2a3a33;color:var(--text-light);border-bottom-left-radius:4px;}
+  .msg.system{align-self:center;color:var(--text-dim);font-size:.78rem;font-style:italic;background:none;}
+  .chat-input-row{
+    display:flex;gap:10px;padding:14px;border-top:1px solid rgba(244,241,234,0.08);
+  }
+  .chat-input-row input{
+    flex:1;background:#081525;border:1px solid rgba(244,241,234,0.12);
+    border-radius:999px;padding:11px 16px;color:var(--text-light);font-family:'Inter',sans-serif;font-size:.92rem;
+  }
+  .chat-input-row input:focus{border-color:var(--cyan);outline:none;}
+  .chat-input-row button{
+    background:var(--cyan);color:#ffffff;border:none;border-radius:999px;
+    padding:0 20px;font-weight:600;cursor:pointer;
+  }
+  .chat-side{display:flex;flex-direction:column;gap:16px;}
+  .chat-card{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.08);
+    border-radius:var(--radius);padding:20px;font-size:.88rem;color:var(--text-dim);
+  }
+  .chat-card h4{color:var(--text-light);font-size:.95rem;margin-bottom:8px;}
+  .chat-card.urgent{border-color:rgba(201,138,62,0.5);background:rgba(201,138,62,0.08);}
+  .chat-card.urgent h4{color:var(--blue-soft);}
+  .chat-card.urgent ul{margin:8px 0 0;padding-left:18px;}
+  .chat-card.urgent li{margin-bottom:6px;}
+  .pill-select{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .pill{
+    background:#081525;border:1px solid rgba(244,241,234,0.15);color:var(--text-dim);
+    border-radius:999px;padding:7px 13px;font-size:.78rem;cursor:pointer;
+  }
+  .pill.active{background:var(--cyan);color:#ffffff;border-color:var(--cyan);}
+
+  /* NEWS */
+  .news-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;max-width:none;}
+  .news-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .news-meta span{font-size:.8rem;color:var(--text-dark-dim);}
+  .news-refresh-btn{color:var(--text-dark);border-color:rgba(15,32,51,0.25);}
+  .news-refresh-btn:hover{border-color:var(--text-dark);}
+  .news-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-auto-rows:260px;gap:18px;
+  }
+  .news-grid > *:first-child{grid-row:span 2;}
+  @media (max-width:900px){
+    .news-grid{grid-template-columns:1fr 1fr;grid-auto-rows:220px;}
+    .news-grid > *:first-child{grid-column:span 2;grid-row:span 1;height:280px;}
+  }
+  @media (max-width:600px){
+    .news-grid{grid-template-columns:1fr;grid-auto-rows:220px;}
+    .news-grid > *:first-child{grid-column:span 1;}
+  }
+  .news-card{
+    position:relative;border-radius:var(--radius);overflow:hidden;
+    background:var(--bg-light-2);text-decoration:none;color:#fff;display:block;
+    transition:transform .35s ease, box-shadow .35s ease;
+  }
+  .news-card:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(15,32,51,0.18);}
+  .news-card img{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease;
+  }
+  .news-card:hover img{transform:scale(1.06);}
+  .news-card::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(to top, rgba(10,15,25,0.88) 0%, rgba(10,15,25,0.15) 55%, transparent 80%);
+  }
+  .news-card-body{position:absolute;left:0;right:0;bottom:0;padding:18px;z-index:1;}
+  .news-tag{
+    display:inline-block;font-size:.68rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;
+    background:var(--orange);color:#fff;padding:3px 10px;border-radius:999px;margin-bottom:8px;
+  }
+  .news-card h4{color:#fff;font-size:1.02rem;margin:0 0 4px 0;line-height:1.3;}
+  .news-grid > *:first-child h4{font-size:1.35rem;}
+  .news-card .news-sub{font-size:.76rem;color:rgba(255,255,255,0.75);}
+  .news-skeleton{
+    background:linear-gradient(100deg, var(--bg-light-2) 30%, #eef4fb 50%, var(--bg-light-2) 70%);
+    background-size:200% 100%;animation:skeletonShine 1.4s infinite;
+  }
+  @keyframes skeletonShine{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+  /* BOOKS */
+  .book-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px;}
+  .book-card{
+    background:#fff;border-radius:var(--radius);padding:22px;
+    border:1px solid rgba(32,36,31,0.08);
+    display:flex;flex-direction:column;gap:10px;
+    transition:box-shadow .2s,transform .2s;
+  }
+  .book-card:hover{box-shadow:0 12px 28px rgba(32,36,31,0.1);transform:translateY(-3px);}
+  .book-tag{
+    align-self:flex-start;font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;
+    background:var(--cyan);color:#fff;padding:4px 10px;border-radius:999px;font-weight:600;
+  }
+  .book-card h4{font-size:1.05rem;margin:0;}
+  .book-card .author{font-size:.85rem;color:var(--text-dark-dim);}
+  .book-card p.desc{font-size:.87rem;color:var(--text-dark-dim);flex:1;}
+  .book-card a.read{
+    font-size:.85rem;font-weight:600;color:#1c5fc9;text-decoration:none;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .book-card a.read:hover{text-decoration:underline;}
+  .book-note{margin-top:28px;font-size:.85rem;color:var(--text-dark-dim);}
+
+  /* GAMES */
+  .game-tabs{display:flex;gap:10px;margin-bottom:32px;flex-wrap:wrap;}
+  .game-tab{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.1);color:var(--text-dim);
+    padding:10px 20px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.88rem;
+  }
+  .game-tab.active{background:var(--blue);color:#ffffff;border-color:var(--blue);}
+  .game-panel{display:none;}
+  .game-panel.active{display:block;}
+  .game-shell{
+    background:var(--bg-dark-2);border:1px solid rgba(244,241,234,0.08);
+    border-radius:var(--radius);padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px;
+  }
+  .game-status{font-family:'Fraunces',serif;font-size:1.2rem;color:var(--text-light);}
+  .ttt-board{display:grid;grid-template-columns:repeat(3,90px);grid-template-rows:repeat(3,90px);gap:8px;}
+  .ttt-cell{
+    background:#081525;border-radius:10px;display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-size:2.4rem;cursor:pointer;color:var(--blue-soft);
+    border:1px solid rgba(244,241,234,0.08);
+  }
+  .ttt-cell:hover{background:#15294a;}
+  .memory-board{display:grid;grid-template-columns:repeat(5,74px);gap:10px;}
+  @media (max-width:520px){.memory-board{grid-template-columns:repeat(4,64px);}.ttt-board{grid-template-columns:repeat(3,74px);grid-template-rows:repeat(3,74px);}}
+  .memory-card{
+    width:74px;height:74px;border-radius:10px;background:var(--cyan-deep);
+    display:flex;align-items:center;justify-content:center;font-size:1.7rem;cursor:pointer;
+    transition:transform .3s;user-select:none;
+  }
+  .memory-card.flipped, .memory-card.matched{background:#081525;}
+  .memory-card.matched{opacity:.45;cursor:default;}
+  .c4-board{display:grid;grid-template-columns:repeat(7,54px);grid-template-rows:repeat(6,54px);gap:6px;background:#081525;padding:10px;border-radius:12px;}
+  .c4-cell{width:54px;height:54px;border-radius:50%;background:#15294a;cursor:pointer;}
+  .c4-cell.p1{background:var(--blue);}
+  .c4-cell.p2{background:var(--cyan);}
+  .game-reset{
+    background:transparent;border:1px solid rgba(244,241,234,0.25);color:var(--text-light);
+    padding:9px 18px;border-radius:999px;cursor:pointer;font-size:.85rem;font-weight:600;
+  }
+  .game-reset:hover{border-color:var(--text-light);}
+  .game-hint{font-size:.82rem;color:var(--text-dim);text-align:center;max-width:46ch;}
+
+  .collab-banner{
+    background:rgba(255,106,26,0.1);border:1px solid rgba(255,106,26,0.35);
+    color:var(--text-dark-dim);font-size:.85rem;padding:14px 18px;border-radius:10px;
+    margin-bottom:24px;line-height:1.6;
+  }
+  .collab-banner strong{color:var(--orange-deep);}
+
+  /* MUR CRÉATIF */
+  .draw-shell{
+    background:#fff;border:1px solid rgba(15,32,51,0.08);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;gap:18px;
+    box-shadow:0 20px 50px rgba(15,32,51,0.08);
+  }
+  .draw-toolbar{display:flex;align-items:center;gap:20px;flex-wrap:wrap;}
+  .draw-colors{display:flex;gap:8px;flex-wrap:wrap;}
+  .draw-swatch{
+    width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;
+    transition:transform .15s ease;
+  }
+  .draw-swatch:hover{transform:scale(1.15);}
+  .draw-swatch.active{border-color:var(--text-dark);transform:scale(1.15);}
+  .draw-size-label{
+    display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--text-dark-dim);font-weight:600;
+  }
+  .draw-actions{display:flex;gap:10px;margin-left:auto;flex-wrap:wrap;}
+  .draw-actions .game-reset{color:var(--text-dark);border-color:rgba(15,32,51,0.25);}
+  .draw-actions .game-reset:hover{border-color:var(--text-dark);}
+  .draw-canvas-wrap{
+    border-radius:10px;overflow:hidden;border:1px solid rgba(15,32,51,0.1);
+    background:
+      linear-gradient(45deg,#f4f4f4 25%,transparent 25%),
+      linear-gradient(-45deg,#f4f4f4 25%,transparent 25%),
+      linear-gradient(45deg,transparent 75%,#f4f4f4 75%),
+      linear-gradient(-45deg,transparent 75%,#f4f4f4 75%);
+    background-size:20px 20px;
+    background-position:0 0,0 10px,10px -10px,-10px 0px;
+  }
+  #drawCanvas{
+    width:100%;height:75vh;min-height:480px;max-height:980px;
+    display:block;touch-action:none;cursor:crosshair;
+  }
+  @media (max-width:760px){ #drawCanvas{height:60vh;min-height:360px;} }
+
+  /* FOOTER */
+  footer{background:#081525;padding:48px 0 32px;color:var(--text-dim);font-size:.85rem;}
+  .footer-inner{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center;}
+  footer .legal{margin-top:20px;font-size:.75rem;color:#7f9ab8;line-height:1.7;}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+</head>
+<body>
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <svg class="logo-mark" width="30" height="26" viewBox="0 0 30 26" fill="none" aria-hidden="true">
+        <circle cx="11" cy="13" r="10" fill="#fff" opacity="0.92"/>
+        <circle cx="19" cy="13" r="10" fill="#ffd166" style="mix-blend-mode:multiply"/>
+      </svg>
+      <span class="logo-word">Ancrage</span>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav>
+      <ul class="links" id="navLinks">
+        <li><a href="#">Ancrage</a></li>
+        <li><a href="#chat">Discuter</a></li>
+        <li><a href="#communaute">Salon commun</a></li>
+        <li><a href="#jeux">Jeux</a></li>
+        <li><a href="#galerie">Galerie</a></li>
+        <li><a href="#bibliotheque">Lectures</a></li>
+        <li><a href="#actualites">Actualités</a></li>
+        <li><a href="#dessin">Dessiner</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-blob b1"></div>
+  <div class="hero-blob b2"></div>
+  <div class="hero-blob b3"></div>
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Un espace pour souffler</span>
+      <h1>Prendre soin de sa tête, <span class="grad-text">sans avoir à en faire un sujet.</span></h1>
+      <p class="lede">Ancrage est un espace pensé pour les hommes partout au Canada : des images pour se poser, un chat anonyme pour dire ce qui pèse, des lectures gratuites, et quelques jeux pour décrocher la tête.</p>
+      <div class="cta-row">
+        <a href="#chat" class="btn btn-primary">Parler anonymement</a>
+        <a href="#galerie" class="btn btn-outline">Voir la galerie</a>
+      </div>
+    </div>
+    <div class="clock-wrap">
+      <div class="clock-ring ring-outer"></div>
+      <div class="clock-ring ring-inner"></div>
+      <div class="clock-center">
+        <span class="clock-title">Ancrage</span>
+        <span class="clock-phase" id="breatheLabel">Inspirez</span>
+      </div>
+      <nav class="clock-items" id="clockItems" aria-label="Navigation autour d'Ancrage"></nav>
+    </div>
+  </div>
+  <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none">
+    <path fill="#eaf2fb" d="M0,32 C240,80 480,0 720,24 C960,48 1200,88 1440,40 L1440,90 L0,90 Z"></path>
+  </svg>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie" class="section-light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Galerie</span>
+      <h2>50 images pour ralentir</h2>
+      <p>Un défilement lent vaut parfois mieux qu'un scroll infini. Cliquez sur une image pour l'agrandir.</p>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- CHAT -->
+<section id="chat">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Chat privé et anonyme</span>
+      <h2>Dites ce que vous avez à dire, sans nom, sans compte</h2>
+      <p>Aucune inscription, aucune donnée conservée. Cet espace privé répond avec des messages d'écoute générés localement dans votre navigateur — ce n'est pas un service d'urgence. Pour échanger avec d'autres personnes en direct, rendez-vous dans le salon commun juste en dessous.</p>
+    </div>
+    <div class="chat-layout">
+      <div class="chat-box">
+        <div class="chat-head"><span class="live-dot"></span> Anonyme · connecté en local</div>
+        <div class="chat-messages" id="chatMessages">
+          <div class="msg system">Vous discutez de façon anonyme. Rien n'est envoyé ni enregistré sur un serveur.</div>
+          <div class="msg other">Bonjour. Je suis là pour écouter. Qu'est-ce qui vous occupe l'esprit aujourd'hui ?</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="chatInput" placeholder="Écrivez ici, personne ne vous jugera…" maxlength="400">
+          <button id="chatSend">Envoyer</button>
+        </div>
+      </div>
+      <div class="chat-side">
+        <div class="chat-card reveal">
+          <h4>Comment ça marche</h4>
+          <p style="margin:0;">Vos messages restent dans votre navigateur. Rien n'est stocké ni partagé. Fermez l'onglet et tout disparaît.</p>
+          <div class="pill-select" id="moodPills">
+            <span class="pill" data-mood="stress">Stressé</span>
+            <span class="pill" data-mood="seul">Seul</span>
+            <span class="pill" data-mood="colere">En colère</span>
+            <span class="pill" data-mood="fatigue">Épuisé</span>
+          </div>
+        </div>
+        <div class="chat-card urgent reveal">
+          <h4>Besoin d'aide tout de suite ?</h4>
+          <p style="margin:0 0 4px 0;">Si vous traversez une crise, parlez à une vraie personne formée, partout au Canada :</p>
+          <ul>
+            <li><strong>988</strong> — Service canadien de prévention du suicide, appel ou texto (24h/24, gratuit)</li>
+            <li><strong>1 833 456-4566</strong> — Service de prévention du suicide (aussi par texto au 45645, 16h-24h)</li>
+            <li><strong>Jeunesse, J'écoute</strong> — 1 800 668-6868 (pour les jeunes hommes)</li>
+            <li><strong>911</strong> — urgences médicales</li>
+            <li><a href="https://headsupguys.org/fr/" target="_blank" rel="noopener" style="color:var(--blue-soft);">HeadsUpGuys.org</a> — ressource canadienne dédiée aux hommes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SALON COMMUN (chat public en temps réel) -->
+<section id="communaute" class="section-light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Salon commun</span>
+      <h2>Un salon public, en direct avec les autres visiteurs</h2>
+      <p>Choisissez un pseudo et discutez en temps réel avec les autres personnes présentes sur le site — sur d'autres appareils, ailleurs au pays. Restez respectueux : ce salon est public et visible de tous.</p>
+    </div>
+    <div id="collabBanner" class="collab-banner reveal" style="display:none;">
+      <strong>Configuration requise :</strong> pour activer la vraie synchronisation en direct entre appareils, ajoutez votre configuration Firebase gratuite tout en haut du script (voir le commentaire « CONFIGURATION FIREBASE » dans le code). En attendant, ce salon fonctionne en mode démonstration locale, visible uniquement dans cet onglet.
+    </div>
+    <div class="chat-layout">
+      <div class="chat-box">
+        <div class="chat-head"><span class="live-dot" id="communityDot"></span> <span id="communityStatus">Connexion…</span></div>
+        <div class="chat-messages" id="communityMessages">
+          <div class="msg system">Bienvenue dans le salon commun.</div>
+        </div>
+        <div class="chat-input-row">
+          <input type="text" id="communityInput" placeholder="Écrivez un message au groupe…" maxlength="300">
+          <button id="communitySend">Envoyer</button>
+        </div>
+      </div>
+      <div class="chat-side">
+        <div class="chat-card reveal">
+          <h4>Votre pseudo</h4>
+          <p style="margin:0 0 10px 0;">Visible par les autres, mais jamais lié à votre identité réelle.</p>
+          <input type="text" id="communityName" placeholder="Ex. : Renard-13" maxlength="24"
+                 style="width:100%;padding:10px 14px;border-radius:999px;border:1px solid rgba(15,32,51,0.2);font-family:'Inter',sans-serif;font-size:.88rem;">
+        </div>
+        <div class="chat-card reveal">
+          <h4>Règles du salon</h4>
+          <p style="margin:0;">Respect obligatoire. Pas de harcèlement, pas de contenu haineux. Ce n'est pas un espace de crise — voir les ressources d'urgence dans le chat privé ci-dessus.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIBLIOTHEQUE -->
+<section id="bibliotheque" class="section-light">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Bibliothèque</span>
+      <h2>Des livres gratuits et légaux, à lire à son rythme</h2>
+      <p>Une sélection d'ouvrages du domaine public sur la philosophie, la résilience et le calme intérieur, disponibles gratuitement sur Gutenberg et Wikisource.</p>
+    </div>
+    <div class="book-grid" id="bookGrid"></div>
+    <p class="book-note">Tous ces titres sont dans le domaine public. Chaque lien ouvre directement le texte intégral et gratuit sur Wikisource, la bibliothèque numérique libre.</p>
+  </div>
+</section>
+
+<!-- ACTUALITÉS SPORTIVES -->
+<section id="actualites" class="section-light">
+  <div class="wrap">
+    <div class="section-head reveal news-head">
+      <div>
+        <span class="eyebrow">Actualités</span>
+        <h2>Ce qui bouge dans le sport en ce moment</h2>
+        <p>Seulement les actualités des dernières 48 heures, avec l'heure de publication affichée sur chaque carte.</p>
+      </div>
+      <div class="news-meta">
+        <span id="newsUpdated">Chargement…</span>
+        <button id="newsRefresh" class="game-reset news-refresh-btn">Actualiser</button>
+      </div>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <div class="news-card news-skeleton"></div>
+      <div class="news-card news-skeleton"></div>
+      <div class="news-card news-skeleton"></div>
+    </div>
+    <p class="book-note" id="newsNote">Actualités sportives récentes uniquement (moins de 48 h), actualisées automatiquement toutes les 5 minutes.</p>
+  </div>
+</section>
+
+<!-- JEUX -->
+<section id="jeux">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Jeux</span>
+      <h2>Trois jeux de société, gratuits, sans compte</h2>
+      <p>À deux joueurs sur le même écran, ou seul contre la mémoire. Aucune installation nécessaire.</p>
+    </div>
+    <div class="game-tabs">
+      <button class="game-tab active" data-target="panel-ttt">Morpion</button>
+      <button class="game-tab" data-target="panel-memory">Mémory</button>
+      <button class="game-tab" data-target="panel-c4">Puissance 4</button>
+    </div>
+
+    <div class="game-panel active" id="panel-ttt">
+      <div class="game-shell reveal">
+        <div class="game-status" id="tttStatus">Au tour de X</div>
+        <div class="ttt-board" id="tttBoard"></div>
+        <button class="game-reset" id="tttReset">Recommencer</button>
+        <p class="game-hint">À deux joueurs, chacun votre tour sur le même appareil.</p>
+      </div>
+    </div>
+
+    <div class="game-panel" id="panel-memory">
+      <div class="game-shell reveal">
+        <div class="game-status" id="memoryStatus">Paires trouvées : 0 / 8</div>
+        <div class="memory-board" id="memoryBoard"></div>
+        <button class="game-reset" id="memoryReset">Mélanger à nouveau</button>
+        <p class="game-hint">Retrouvez les paires. Seul ou à plusieurs, le but est juste de faire une pause.</p>
+      </div>
+    </div>
+
+    <div class="game-panel" id="panel-c4">
+      <div class="game-shell reveal">
+        <div class="game-status" id="c4Status">Au tour du joueur bleu</div>
+        <div class="c4-board" id="c4Board"></div>
+        <button class="game-reset" id="c4Reset">Recommencer</button>
+        <p class="game-hint">Cliquez une colonne pour y laisser tomber un jeton. Alignez-en 4.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MUR CRÉATIF COLLECTIF -->
+<section id="dessin" class="section-light">
+  <div class="wrap wrap-wide">
+    <div class="section-head reveal">
+      <span class="eyebrow">Créer ensemble</span>
+      <h2>Le mur créatif collectif</h2>
+      <p>Une toile partagée où chacun ajoute un trait à tour de rôle — seul, ou à plusieurs autour du même écran. Aucun talent requis, juste l'envie de faire quelque chose ensemble.</p>
+    </div>
+    <div class="draw-shell reveal">
+      <div id="collabBannerDraw" class="collab-banner" style="display:none;">
+        <strong>Configuration requise :</strong> ajoutez votre configuration Firebase gratuite en haut du script pour que ce mur se synchronise entre tous les appareils. En mode démonstration, il fonctionne seulement dans cet onglet.
+      </div>
+      <div class="draw-toolbar">
+        <div class="draw-colors" id="drawColors"></div>
+        <label class="draw-size-label">
+          Épaisseur
+          <input type="range" id="drawSize" min="2" max="30" value="6">
+        </label>
+        <div class="draw-actions">
+          <button class="game-reset" id="drawUndo" type="button">Annuler</button>
+          <button class="game-reset" id="drawClear" type="button">Tout effacer</button>
+          <button class="btn btn-primary" id="drawSave" type="button">Télécharger le dessin</button>
+        </div>
+      </div>
+      <div class="draw-canvas-wrap">
+        <canvas id="drawCanvas" width="2200" height="1300"></canvas>
+      </div>
+      <p class="game-hint">Ce mur est partagé en direct entre toutes les personnes qui regardent cet écran en ce moment — parfait pour un dessin de groupe. Une synchronisation entre appareils différents demanderait un petit serveur en plus de cette page.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div class="logo">
+      <svg class="logo-mark" width="30" height="26" viewBox="0 0 30 26" fill="none" aria-hidden="true">
+        <circle cx="11" cy="13" r="10" fill="#fff" opacity="0.92"/>
+        <circle cx="19" cy="13" r="10" fill="#ffd166" style="mix-blend-mode:multiply"/>
+      </svg>
+      <span class="logo-word">Ancrage</span>
+    </div>
+    <div>Un espace calme, pensé pour être utile, pas parfait.</div>
+  </div>
+  <div class="wrap legal">
+    Ce site est un outil de bien-être et ne remplace pas un avis médical ou un suivi psychologique.
+    En cas d'urgence, composez le 988 (service canadien de prévention du suicide) ou le 911.
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIGURATION FIREBASE — pour activer la vraie collaboration en direct
+   (salon commun + mur créatif) entre des visiteurs sur des appareils
+   différents, partout au Canada ou ailleurs.
+
+   ÉTAPES (gratuit, ~5 minutes, sans carte de crédit) :
+   1. Allez sur https://console.firebase.google.com et créez un projet.
+   2. Dans le projet : "Créer une base de données" → Realtime Database
+      → démarrer en mode test.
+   3. Dans les paramètres du projet (roue dentée) → "Vos applications"
+      → ajouter une application Web → copiez l'objet de configuration.
+   4. Collez les valeurs ci-dessous à la place des textes "VOTRE_...".
+   5. Enregistrez le fichier et republiez votre site : le salon commun et
+      le mur créatif seront alors synchronisés en temps réel pour tout
+      le monde, sur tous les appareils.
+
+   Tant que ces valeurs ne sont pas remplies, le site fonctionne quand
+   même : le salon commun et le mur créatif restent utilisables, mais
+   uniquement dans l'onglet de chaque visiteur (mode démonstration).
+
+   Note : la configuration du projet "ancrage-136a7" est déjà remplie
+   ci-dessous. Le salon commun et le mur créatif sont donc synchronisés
+   en direct entre tous les visiteurs, sur tous les appareils.
+===================================================================== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDz3YwUd6Iw96CBA4i-ivksUmlZ8kohCcM",
+  authDomain: "ancrage-136a7.firebaseapp.com",
+  databaseURL: "https://ancrage-136a7-default-rtdb.firebaseio.com",
+  projectId: "ancrage-136a7",
+  storageBucket: "ancrage-136a7.firebasestorage.app",
+  messagingSenderId: "675184666136",
+  appId: "1:675184666136:web:98171cd984292afbb3c56d",
+};
+
+let firebaseReady = false;
+let db = null;
+try{
+  const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.startsWith('VOTRE_');
+  if(isConfigured){
+    firebase.initializeApp(firebaseConfig);
+    db = firebase.database();
+    firebaseReady = true;
+  }
+}catch(err){
+  console.warn('Firebase non initialisé :', err);
+  firebaseReady = false;
+}
+if(!firebaseReady){
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const b1 = document.getElementById('collabBanner');
+    const b2 = document.getElementById('collabBannerDraw');
+    if(b1) b1.style.display = 'block';
+    if(b2) b2.style.display = 'block';
+  });
+}
+
+/* ---------- SCROLL REVEAL ---------- */
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15});
+function observeReveals(){
+  document.querySelectorAll('.reveal:not(.visible)').forEach(el=> revealObserver.observe(el));
+}
+document.addEventListener('DOMContentLoaded', observeReveals);
+observeReveals();
+// re-scan after dynamic content (books, gallery) is injected further below
+setTimeout(observeReveals, 50);
+
+/* ---------- SCROLL PROGRESS ---------- */
+const scrollProgress = document.getElementById('scrollProgress');
+function updateScrollProgress(){
+  const h = document.documentElement;
+  const max = h.scrollHeight - h.clientHeight;
+  const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+  scrollProgress.style.width = pct + '%';
+}
+window.addEventListener('scroll', updateScrollProgress, {passive:true});
+updateScrollProgress();
+
+/* ---------- TILT HOVER EFFECT ---------- */
+function addTilt(el){
+  el.addEventListener('mousemove', (e)=>{
+    const r = el.getBoundingClientRect();
+    const x = e.clientX - r.left, y = e.clientY - r.top;
+    const rotX = ((y - r.height/2) / (r.height/2)) * -6;
+    const rotY = ((x - r.width/2) / (r.width/2)) * 6;
+    el.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-4px)`;
+  });
+  el.addEventListener('mouseleave', ()=>{ el.style.transform = ''; });
+}
+
+/* ---------- NAV ---------- */
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  navToggle.classList.toggle('open', isOpen);
+  navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  navToggle.setAttribute('aria-label', isOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+});
+document.querySelectorAll('#navLinks a').forEach(a=>{
+  a.addEventListener('click', ()=> {
+    navLinks.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  });
+});
+
+/* ---------- BREATHING LABEL ---------- */
+const breatheLabel = document.getElementById('breatheLabel');
+const phrases = ['Inspirez','Retenez','Expirez','Retenez'];
+let phaseIdx = 0;
+setInterval(()=>{
+  phaseIdx = (phaseIdx+1) % phrases.length;
+  breatheLabel.textContent = phrases[phaseIdx];
+}, 2000);
+
+/* ---------- HORLOGE DE NAVIGATION (Ancrage au centre) ---------- */
+const clockSections = [
+  {label:'Galerie', href:'#galerie'},
+  {label:'Discuter', href:'#chat'},
+  {label:'Salon commun', href:'#communaute'},
+  {label:'Lectures', href:'#bibliotheque'},
+  {label:'Actualités', href:'#actualites'},
+  {label:'Jeux', href:'#jeux'},
+  {label:'Dessiner', href:'#dessin'}
+];
+function debounce(fn, wait){
+  let t;
+  return (...args)=>{ clearTimeout(t); t = setTimeout(()=>fn(...args), wait); };
+}
+function buildClockNav(){
+  const wrap = document.querySelector('.clock-wrap');
+  const container = document.getElementById('clockItems');
+  if(!wrap || !container) return;
+  container.innerHTML = '';
+  const size = wrap.clientWidth;
+  const centerRadius = size <= 280 ? 56 : 75;
+  const itemHalf = 10;
+  const radius = size/2 - itemHalf - 6;
+  const n = clockSections.length;
+  clockSections.forEach((item,i)=>{
+    const angleDeg = (i * (360/n)) - 90;
+    const angleRad = angleDeg * (Math.PI/180);
+    const x = Math.cos(angleRad) * radius;
+    const y = Math.sin(angleRad) * radius;
+    const a = document.createElement('a');
+    a.href = item.href;
+    a.className = 'clock-item';
+    a.textContent = item.label;
+    a.title = item.label;
+    a.setAttribute('aria-label', item.label);
+    a.style.transform = `translate(-50%,-50%) translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+    container.appendChild(a);
+  });
+  // repères de type "aiguilles d'horloge" tout autour de l'anneau extérieur
+  const existingTicks = wrap.querySelectorAll('.clock-tick');
+  existingTicks.forEach(t=>t.remove());
+  for(let h=0; h<12; h++){
+    const tick = document.createElement('div');
+    tick.className = 'clock-tick';
+    tick.style.transform = `translate(-50%,-50%) rotate(${h*30}deg)`;
+    wrap.appendChild(tick);
+  }
+}
+document.addEventListener('DOMContentLoaded', buildClockNav);
+window.addEventListener('resize', debounce(buildClockNav, 200));
+buildClockNav();
+
+/* ---------- GALLERY : 50 photos ---------- */
+const galleryGrid = document.getElementById('galleryGrid');
+const labels = ['Forêt calme','Lever de soleil','Océan tranquille','Sentier de montagne','Brume matinale',
+  'Lac paisible','Champ ouvert','Ciel étoilé','Cascade douce','Dunes de sable',
+  'Feuillage d\'automne','Rivière lente','Prairie verte','Nuages au coucher','Sous-bois',
+  'Neige silencieuse','Falaise côtière','Reflets sur l\'eau','Vallée verdoyante','Aube sur les collines'];
+const gallerySeeds = [];
+for(let i=1;i<=50;i++){ gallerySeeds.push('ancrage-'+i); }
+
+gallerySeeds.forEach((seed,i)=>{
+  const label = labels[i % labels.length];
+  const fig = document.createElement('figure');
+  fig.setAttribute('data-label', label);
+  const img = document.createElement('img');
+  img.loading = 'lazy';
+  img.src = `https://picsum.photos/seed/${seed}/500/500`;
+  img.alt = label;
+  fig.appendChild(img);
+  fig.addEventListener('click', ()=> openLightbox(img.src.replace('500/500','1200/900'), label));
+  galleryGrid.appendChild(fig);
+});
+
+const lightbox = document.getElementById('lightbox');
+const lightboxImg = document.getElementById('lightboxImg');
+const lightboxCaption = document.getElementById('lightboxCaption');
+function openLightbox(src, caption){
+  lightboxImg.src = src;
+  lightboxCaption.textContent = caption;
+  lightbox.classList.add('open');
+}
+document.getElementById('lightboxClose').addEventListener('click', ()=> lightbox.classList.remove('open'));
+lightbox.addEventListener('click', (e)=>{ if(e.target === lightbox) lightbox.classList.remove('open'); });
+document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') lightbox.classList.remove('open'); });
+
+/* ---------- CHAT (démonstration locale, sans serveur) ---------- */
+const chatMessages = document.getElementById('chatMessages');
+const chatInput = document.getElementById('chatInput');
+const chatSend = document.getElementById('chatSend');
+
+const listeningReplies = [
+  "Merci de partager ça. Vous voulez m'en dire un peu plus ?",
+  "C'est normal de ressentir ça. Depuis combien de temps est-ce que ça dure ?",
+  "Je vous entends. Qu'est-ce qui vous aiderait, là, maintenant ?",
+  "Ça a l'air lourd à porter seul. Y a-t-il quelqu'un autour de vous à qui vous pourriez en parler aussi ?",
+  "Prenez le temps qu'il vous faut ici. Rien ne presse.",
+  "Ce que vous décrivez mérite d'être entendu, pas minimisé."
+];
+const moodReplies = {
+  stress: "Le stress s'accumule souvent sans qu'on le remarque. Qu'est-ce qui vous met le plus sous pression en ce moment ?",
+  seul: "La solitude pèse plus qu'on ne le dit souvent. Vous sentez-vous isolé depuis longtemps ?",
+  colere: "La colère cache souvent autre chose en dessous — de la fatigue, de l'injustice, de la peur. Qu'est-ce qui l'a déclenchée ?",
+  fatigue: "L'épuisement, ce n'est pas juste physique. Est-ce que vous arrivez à dormir correctement ces derniers temps ?"
+};
+
+function addMessage(text, who){
+  const div = document.createElement('div');
+  div.className = 'msg ' + who;
+  div.textContent = text;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function sendChat(){
+  const text = chatInput.value.trim();
+  if(!text) return;
+  addMessage(text, 'me');
+  chatInput.value = '';
+  setTimeout(()=>{
+    const reply = listeningReplies[Math.floor(Math.random()*listeningReplies.length)];
+    addMessage(reply, 'other');
+  }, 500 + Math.random()*500);
+}
+chatSend.addEventListener('click', sendChat);
+chatInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') sendChat(); });
+
+document.querySelectorAll('#moodPills .pill').forEach(pill=>{
+  pill.addEventListener('click', ()=>{
+    document.querySelectorAll('#moodPills .pill').forEach(p=>p.classList.remove('active'));
+    pill.classList.add('active');
+    const mood = pill.getAttribute('data-mood');
+    addMessage('Humeur partagée : ' + pill.textContent, 'me');
+    setTimeout(()=> addMessage(moodReplies[mood], 'other'), 500);
+  });
+});
+
+/* ---------- SALON COMMUN (chat public, synchronisé si Firebase est configuré) ---------- */
+const communityMessages = document.getElementById('communityMessages');
+const communityInput = document.getElementById('communityInput');
+const communitySend = document.getElementById('communitySend');
+const communityName = document.getElementById('communityName');
+const communityStatus = document.getElementById('communityStatus');
+const communityDot = document.getElementById('communityDot');
+
+function randomPseudo(){
+  const adjectifs = ['Calme','Solide','Discret','Tranquille','Vaillant','Stoïque','Ancré','Posé'];
+  const noms = ['Renard','Chêne','Faucon','Granit','Sentier','Phare','Nordet','Cèdre'];
+  return adjectifs[Math.floor(Math.random()*adjectifs.length)] + '-' + noms[Math.floor(Math.random()*noms.length)] + Math.floor(Math.random()*90+10);
+}
+communityName.value = randomPseudo();
+
+function addCommunityMessage(name, text, isMine){
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + (isMine ? 'me' : 'other');
+  const strong = document.createElement('strong');
+  strong.textContent = name + ' : ';
+  wrap.appendChild(strong);
+  wrap.appendChild(document.createTextNode(text));
+  communityMessages.appendChild(wrap);
+  communityMessages.scrollTop = communityMessages.scrollHeight;
+}
+
+let myLastLocalName = communityName.value;
+
+function sendCommunityMessage(){
+  const text = communityInput.value.trim();
+  if(!text) return;
+  const name = (communityName.value.trim() || 'Anonyme').slice(0,24);
+  myLastLocalName = name;
+  if(firebaseReady && db){
+    db.ref('communaute/messages').push({
+      name: name,
+      text: text.slice(0,300),
+      ts: firebase.database.ServerValue.TIMESTAMP
+    });
+  } else {
+    addCommunityMessage(name, text, true);
+  }
+  communityInput.value = '';
+}
+communitySend.addEventListener('click', sendCommunityMessage);
+communityInput.addEventListener('keydown', (e)=>{ if(e.key==='Enter') sendCommunityMessage(); });
+
+if(firebaseReady && db){
+  communityStatus.textContent = 'Connecté · salon partagé en direct';
+  communityDot.style.background = '#37c6e0';
+  const ref = db.ref('communaute/messages').limitToLast(60);
+  ref.on('child_added', (snap)=>{
+    const msg = snap.val();
+    if(!msg) return;
+    addCommunityMessage(msg.name || 'Anonyme', msg.text || '', msg.name === myLastLocalName);
+  });
+  db.ref('.info/connected').on('value', (snap)=>{
+    if(snap.val() === true){
+      communityStatus.textContent = 'Connecté · salon partagé en direct';
+      communityDot.style.background = '#37c6e0';
+    } else {
+      communityStatus.textContent = 'Connexion en cours…';
+      communityDot.style.background = '#e2b23c';
+    }
+  });
+} else {
+  communityStatus.textContent = 'Mode démonstration · visible dans cet onglet seulement';
+  communityDot.style.background = '#e2b23c';
+}
+
+/* ---------- BOOKS ---------- */
+const books = [
+  {title:"Pensées pour moi-même", author:"Marc Aurèle", tag:"Philosophie", desc:"Les réflexions stoïciennes d'un empereur sur le contrôle de soi et l'acceptation.", url:"https://fr.wikisource.org/wiki/Pens%C3%A9es_de_Marc-Aur%C3%A8le_(Couat)/Texte_entier"},
+  {title:"Lettres à Lucilius", author:"Sénèque", tag:"Stoïcisme", desc:"Correspondance sur la maîtrise des émotions et la sérénité face à l'adversité.", url:"https://fr.wikisource.org/wiki/Lettres_%C3%A0_Lucilius"},
+  {title:"Manuel d'Épictète", author:"Épictète", tag:"Philosophie", desc:"Un guide court et direct sur ce qui dépend de nous et ce qui n'en dépend pas.", url:"https://fr.wikisource.org/wiki/Manuel_d%E2%80%99%C3%89pict%C3%A8te_(trad._Guyau)/Texte_entier"},
+  {title:"De la brièveté de la vie", author:"Sénèque", tag:"Stoïcisme", desc:"Un essai sur la manière dont on gaspille ou on habite vraiment son temps.", url:"https://fr.wikisource.org/wiki/De_la_bri%C3%A8vet%C3%A9_de_la_vie"},
+  {title:"L'Art d'avoir toujours raison", author:"Arthur Schopenhauer", tag:"Philosophie", desc:"Un texte sur les mécanismes de la dispute, utile pour prendre du recul.", url:"https://fr.wikisource.org/wiki/L%E2%80%99Art_d%E2%80%99avoir_toujours_raison"},
+  {title:"Le Portrait de Dorian Gray", author:"Oscar Wilde", tag:"Roman", desc:"Un roman sur l'image de soi, la vanité et les conséquences de nos choix.", url:"https://fr.wikisource.org/wiki/Le_Portrait_de_Dorian_Gray"},
+  {title:"Ainsi parlait Zarathoustra", author:"Friedrich Nietzsche", tag:"Philosophie", desc:"Une œuvre dense sur la volonté, le dépassement de soi et le sens.", url:"https://fr.wikisource.org/wiki/Ainsi_parlait_Zarathoustra"},
+  {title:"Maximes", author:"La Rochefoucauld", tag:"Réflexions", desc:"De courtes maximes lucides, parfois dures, sur l'amour-propre et la nature humaine.", url:"https://fr.wikisource.org/wiki/Maximes"}
+];
+const bookGrid = document.getElementById('bookGrid');
+books.forEach(b=>{
+  const card = document.createElement('div');
+  card.className = 'book-card reveal';
+  card.innerHTML = `
+    <span class="book-tag">${b.tag}</span>
+    <h4>${b.title}</h4>
+    <div class="author">${b.author}</div>
+    <p class="desc">${b.desc}</p>
+    <a class="read" href="${b.url}" target="_blank" rel="noopener">Lire gratuitement →</a>
+  `;
+  bookGrid.appendChild(card);
+  addTilt(card);
+});
+
+
+/* ---------- ACTUALITÉS SPORTIVES (les plus récentes uniquement) ---------- */
+const newsGrid = document.getElementById('newsGrid');
+const newsUpdated = document.getElementById('newsUpdated');
+const newsRefreshBtn = document.getElementById('newsRefresh');
+const newsNote = document.getElementById('newsNote');
+
+const MAX_NEWS_AGE_HOURS = 48; // on ignore tout ce qui est plus vieux que ça
+
+// Une catégorie de sport par carte : requête de recherche + étiquette affichée (secours Commons)
+const sportQueries = [
+  {query:"ice hockey game NHL arena", tag:"Hockey"},
+  {query:"basketball game NBA arena", tag:"Basketball"},
+  {query:"soccer football match stadium", tag:"Soccer"},
+  {query:"american football game stadium", tag:"Football"},
+  {query:"tennis match tournament court", tag:"Tennis"},
+  {query:"marathon running race athletes", tag:"Athlétisme"}
+];
+
+const fallbackNews = [
+  {title:"Ligue nationale de hockey : la course aux séries s'intensifie", tag:"Hockey", src:"seed/news-hockey-1/900/700"},
+  {title:"Basketball : un retour en forme remarqué en fin de saison", tag:"Basketball", src:"seed/news-hoops-2/700/700"},
+  {title:"Soccer : un but spectaculaire fait le tour des réseaux", tag:"Soccer", src:"seed/news-soccer-3/700/700"},
+  {title:"Course : un nouveau record tombe ce week-end", tag:"Athlétisme", src:"seed/news-run-4/700/700"},
+  {title:"Football : les échanges de la semaine analysés", tag:"Football", src:"seed/news-football-5/700/700"},
+  {title:"Tennis : une remontée improbable en trois sets", tag:"Tennis", src:"seed/news-tennis-6/700/700"}
+];
+
+function timeAgoFr(unixSeconds){
+  const diffMin = Math.max(1, Math.round((Date.now()/1000 - unixSeconds) / 60));
+  if(diffMin < 60) return 'il y a ' + diffMin + ' min';
+  const diffH = Math.round(diffMin / 60);
+  if(diffH < 24) return 'il y a ' + diffH + ' h';
+  const diffJ = Math.round(diffH / 24);
+  return 'il y a ' + diffJ + ' j';
+}
+
+function decodeEntities(str){
+  const el = document.createElement('textarea');
+  el.innerHTML = str;
+  return el.value;
+}
+
+// Source principale : actualités réellement récentes, horodatées, avec vraie photo
+async function fetchRecentSportsPosts(){
+  const res = await fetch('https://www.reddit.com/r/sports+hockey+nba+nfl+nhl+soccer+tennis/new.json?limit=40');
+  if(!res.ok) throw new Error('reddit network error');
+  const data = await res.json();
+  const nowSec = Date.now() / 1000;
+  const maxAgeSec = MAX_NEWS_AGE_HOURS * 3600;
+  const posts = data.data.children
+    .map(c => c.data)
+    .filter(p => !p.over_18)
+    .filter(p => (nowSec - p.created_utc) <= maxAgeSec)
+    .filter(p => p.post_hint === 'image' || (p.thumbnail && p.thumbnail.startsWith('http')))
+    .sort((a,b) => b.created_utc - a.created_utc);
+
+  const items = [];
+  for(const p of posts){
+    let img = p.thumbnail;
+    if(p.preview && p.preview.images && p.preview.images[0]){
+      img = decodeEntities(p.preview.images[0].source.url);
+    }
+    if(!img || !img.startsWith('http')) continue;
+    items.push({
+      title: p.title,
+      tag: p.link_flair_text || ('r/' + p.subreddit),
+      link: 'https://www.reddit.com' + p.permalink,
+      img: img,
+      sub: timeAgoFr(p.created_utc) + ' · r/' + p.subreddit
+    });
+    if(items.length >= 6) break;
+  }
+  return items;
+}
+
+function cleanCommonsTitle(rawTitle){
+  return rawTitle
+    .replace(/^File:/i, '')
+    .replace(/\.(jpg|jpeg|png|webp)$/i, '')
+    .replace(/_/g, ' ')
+    .trim();
+}
+
+async function fetchCommonsPhoto(query, tag){
+  const endpoint = 'https://commons.wikimedia.org/w/api.php'
+    + '?action=query&generator=search&gsrnamespace=6&gsrlimit=6'
+    + '&gsrsearch=' + encodeURIComponent('filetype:bitmap ' + query)
+    + '&prop=imageinfo&iiprop=url|size&iiurlwidth=900'
+    + '&format=json&origin=*';
+  const res = await fetch(endpoint);
+  if(!res.ok) throw new Error('commons network error');
+  const data = await res.json();
+  if(!data.query || !data.query.pages) return null;
+  const pages = Object.values(data.query.pages);
+  for(const page of pages){
+    const info = page.imageinfo && page.imageinfo[0];
+    if(!info) continue;
+    const url = info.thumburl || info.url;
+    if(!url) continue;
+    if(/\.svg$/i.test(url) || (info.width && info.width < 400)) continue;
+    return {
+      title: cleanCommonsTitle(page.title),
+      tag: tag,
+      img: url,
+      link: 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(page.title),
+      sub: 'Photo : Wikimedia Commons'
+    };
+  }
+  return null;
+}
+
+function renderNews(items){
+  newsGrid.innerHTML = '';
+  items.slice(0,6).forEach(item=>{
+    const a = document.createElement('a');
+    a.className = 'news-card';
+    a.href = item.link || '#';
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.innerHTML = `
+      <img src="${item.img}" alt="" loading="lazy">
+      <div class="news-card-body">
+        <span class="news-tag">${item.tag}</span>
+        <h4>${item.title}</h4>
+        <span class="news-sub">${item.sub || ''}</span>
+      </div>
+    `;
+    newsGrid.appendChild(a);
+    addTilt(a);
+  });
+}
+
+function renderFallback(){
+  const items = fallbackNews.map(n => ({
+    title:n.title, tag:n.tag, link:'#actualites',
+    img:`https://picsum.photos/${n.src}`,
+    sub:'Aperçu de démonstration'
+  }));
+  renderNews(items);
+  newsUpdated.textContent = 'Contenu de démonstration (flux en direct indisponible)';
+}
+
+async function loadNews(){
+  newsUpdated.textContent = 'Actualisation…';
+  // 1) essai : actualités vraiment récentes et horodatées
+  try{
+    const recent = await fetchRecentSportsPosts();
+    if(recent.length >= 3){
+      renderNews(recent);
+      const now = new Date();
+      newsUpdated.textContent = 'Mis à jour à ' + now.toLocaleTimeString('fr-CA', {hour:'2-digit', minute:'2-digit'});
+      return;
+    }
+  }catch(err){ console.warn('[Ancrage] Source récente indisponible :', err); }
+
+  // 2) secours : vraies photos de sport (sans garantie de fraîcheur)
+  try{
+    const results = await Promise.all(
+      sportQueries.map(sq => fetchCommonsPhoto(sq.query, sq.tag).catch(()=>null))
+    );
+    const items = results.filter(Boolean);
+    if(items.length < 3) throw new Error('not enough real photos found');
+    renderNews(items);
+    const now = new Date();
+    newsUpdated.textContent = 'Mis à jour à ' + now.toLocaleTimeString('fr-CA', {hour:'2-digit', minute:'2-digit'});
+  }catch(err){
+    console.warn('[Ancrage] Secours Commons indisponible aussi :', err);
+    renderFallback();
+  }
+}
+
+newsRefreshBtn.addEventListener('click', loadNews);
+loadNews();
+setInterval(loadNews, 5 * 60 * 1000);
+
+/* ---------- MUR CRÉATIF COLLECTIF ---------- */
+const drawCanvas = document.getElementById('drawCanvas');
+const drawCtx = drawCanvas.getContext('2d');
+const drawColorsEl = document.getElementById('drawColors');
+const drawSizeInput = document.getElementById('drawSize');
+const palette = ['#0f2033','#2f7dee','#12b7c4','#ff6a1a','#ffd166','#e63976','#2ecc71','#ffffff'];
+let currentColor = palette[0];
+let currentSize = parseInt(drawSizeInput.value, 10);
+let strokes = [];
+let currentStroke = null;
+let drawing = false;
+const myClientId = 'c' + Math.random().toString(36).slice(2) + Date.now();
+let myStrokeKeys = [];
+
+function makeLocalId(){
+  return 'l' + Math.random().toString(36).slice(2) + Date.now();
+}
+
+function drawBackground(){
+  drawCtx.fillStyle = '#ffffff';
+  drawCtx.fillRect(0,0,drawCanvas.width,drawCanvas.height);
+}
+function redrawAll(){
+  drawBackground();
+  strokes.forEach(stroke=>{
+    if(!stroke.points || stroke.points.length === 0) return;
+    if(stroke.points.length < 2){
+      drawCtx.beginPath();
+      drawCtx.fillStyle = stroke.color;
+      drawCtx.arc(stroke.points[0].x, stroke.points[0].y, stroke.size/2, 0, Math.PI*2);
+      drawCtx.fill();
+      return;
+    }
+    drawCtx.beginPath();
+    drawCtx.strokeStyle = stroke.color;
+    drawCtx.lineWidth = stroke.size;
+    drawCtx.lineJoin = 'round';
+    drawCtx.lineCap = 'round';
+    stroke.points.forEach((pt,i)=>{
+      if(i===0) drawCtx.moveTo(pt.x, pt.y);
+      else drawCtx.lineTo(pt.x, pt.y);
+    });
+    drawCtx.stroke();
+  });
+}
+redrawAll();
+
+palette.forEach((color,i)=>{
+  const swatch = document.createElement('div');
+  swatch.className = 'draw-swatch' + (i===0 ? ' active' : '');
+  swatch.style.background = color;
+  swatch.style.boxShadow = color === '#ffffff' ? 'inset 0 0 0 1px rgba(15,32,51,0.2)' : 'none';
+  swatch.addEventListener('click', ()=>{
+    currentColor = color;
+    document.querySelectorAll('.draw-swatch').forEach(s=>s.classList.remove('active'));
+    swatch.classList.add('active');
+  });
+  drawColorsEl.appendChild(swatch);
+});
+drawSizeInput.addEventListener('input', ()=>{ currentSize = parseInt(drawSizeInput.value,10); });
+
+function getCanvasPos(e){
+  const r = drawCanvas.getBoundingClientRect();
+  const scaleX = drawCanvas.width / r.width;
+  const scaleY = drawCanvas.height / r.height;
+  return { x:(e.clientX - r.left) * scaleX, y:(e.clientY - r.top) * scaleY };
+}
+
+drawCanvas.addEventListener('pointerdown', (e)=>{
+  drawing = true;
+  drawCanvas.setPointerCapture(e.pointerId);
+  const pos = getCanvasPos(e);
+  currentStroke = { color: currentColor, size: currentSize, points:[pos], localId: makeLocalId(), owner: myClientId };
+  strokes.push(currentStroke);
+  redrawAll();
+});
+drawCanvas.addEventListener('pointermove', (e)=>{
+  if(!drawing || !currentStroke) return;
+  const pos = getCanvasPos(e);
+  currentStroke.points.push(pos);
+  redrawAll();
+});
+function endStroke(){
+  if(currentStroke && firebaseReady && db){
+    const strokeToSend = {
+      color: currentStroke.color,
+      size: currentStroke.size,
+      points: currentStroke.points,
+      localId: currentStroke.localId,
+      owner: myClientId
+    };
+    db.ref('mur/strokes').push(strokeToSend).then(ref=>{
+      myStrokeKeys.push(ref.key);
+      currentStroke.firebaseKey = ref.key;
+    });
+  } else if(currentStroke){
+    myStrokeKeys.push(currentStroke.localId);
+  }
+  drawing = false;
+  currentStroke = null;
+}
+drawCanvas.addEventListener('pointerup', endStroke);
+drawCanvas.addEventListener('pointercancel', endStroke);
+drawCanvas.addEventListener('pointerleave', endStroke);
+
+document.getElementById('drawUndo').addEventListener('click', ()=>{
+  const lastKey = myStrokeKeys.pop();
+  if(lastKey === undefined) return;
+  if(firebaseReady && db){
+    db.ref('mur/strokes/' + lastKey).remove();
+  } else {
+    const idx = strokes.findIndex(s => s.localId === lastKey);
+    if(idx !== -1) strokes.splice(idx,1);
+    redrawAll();
+  }
+});
+document.getElementById('drawClear').addEventListener('click', ()=>{
+  const warning = firebaseReady
+    ? "Effacer tout le mur pour TOUT LE MONDE, sur tous les appareils ? Cette action est irréversible."
+    : "Effacer votre dessin dans cet onglet ?";
+  if(!confirm(warning)) return;
+  if(firebaseReady && db){
+    db.ref('mur/strokes').remove();
+  } else {
+    strokes = [];
+    myStrokeKeys = [];
+    redrawAll();
+  }
+});
+document.getElementById('drawSave').addEventListener('click', ()=>{
+  const link = document.createElement('a');
+  link.download = 'mur-creatif-ancrage.png';
+  link.href = drawCanvas.toDataURL('image/png');
+  link.click();
+});
+
+if(firebaseReady && db){
+  const wallRef = db.ref('mur/strokes').limitToLast(400);
+  wallRef.on('child_added', (snap)=>{
+    const data = snap.val();
+    if(!data) return;
+    const alreadyLocal = strokes.some(s => s.localId && s.localId === data.localId);
+    if(alreadyLocal){
+      const existing = strokes.find(s => s.localId === data.localId);
+      if(existing) existing.firebaseKey = snap.key;
+      return;
+    }
+    data.firebaseKey = snap.key;
+    strokes.push(data);
+    redrawAll();
+  });
+  wallRef.on('child_removed', (snap)=>{
+    strokes = strokes.filter(s => s.firebaseKey !== snap.key);
+    redrawAll();
+  });
+}
+
+/* ---------- GAME TABS ---------- */
+document.querySelectorAll('.game-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.game-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.game-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.getAttribute('data-target')).classList.add('active');
+  });
+});
+
+/* ---------- TIC TAC TOE ---------- */
+const tttBoardEl = document.getElementById('tttBoard');
+const tttStatus = document.getElementById('tttStatus');
+let tttBoard, tttTurn, tttOver;
+function tttInit(){
+  tttBoard = Array(9).fill(null);
+  tttTurn = 'X';
+  tttOver = false;
+  tttStatus.textContent = 'Au tour de X';
+  tttBoardEl.innerHTML = '';
+  tttBoard.forEach((_,i)=>{
+    const cell = document.createElement('div');
+    cell.className = 'ttt-cell';
+    cell.addEventListener('click', ()=> tttPlay(i, cell));
+    tttBoardEl.appendChild(cell);
+  });
+}
+const tttWins = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function tttPlay(i, cell){
+  if(tttOver || tttBoard[i]) return;
+  tttBoard[i] = tttTurn;
+  cell.textContent = tttTurn;
+  const win = tttWins.find(line => line.every(idx => tttBoard[idx] === tttTurn));
+  if(win){
+    tttStatus.textContent = tttTurn + ' a gagné !';
+    tttOver = true;
+    return;
+  }
+  if(tttBoard.every(c=>c)){
+    tttStatus.textContent = 'Match nul';
+    tttOver = true;
+    return;
+  }
+  tttTurn = tttTurn === 'X' ? 'O' : 'X';
+  tttStatus.textContent = 'Au tour de ' + tttTurn;
+}
+document.getElementById('tttReset').addEventListener('click', tttInit);
+tttInit();
+
+/* ---------- MEMORY ---------- */
+const memoryBoardEl = document.getElementById('memoryBoard');
+const memoryStatus = document.getElementById('memoryStatus');
+const memoryIcons = ['🌲','🌊','🌙','🍂','🌸','🪵','🕊️','⛰️'];
+let memCards, memFlipped, memMatched, memLock;
+function memInit(){
+  const pairs = [...memoryIcons, ...memoryIcons];
+  for(let i=pairs.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [pairs[i],pairs[j]] = [pairs[j],pairs[i]];
+  }
+  memCards = pairs;
+  memFlipped = [];
+  memMatched = new Set();
+  memLock = false;
+  memoryStatus.textContent = 'Paires trouvées : 0 / 8';
+  memoryBoardEl.innerHTML = '';
+  memCards.forEach((icon,i)=>{
+    const card = document.createElement('div');
+    card.className = 'memory-card';
+    card.dataset.index = i;
+    card.addEventListener('click', ()=> memFlip(i, card));
+    memoryBoardEl.appendChild(card);
+  });
+}
+function memFlip(i, el){
+  if(memLock || memMatched.has(i) || memFlipped.some(f=>f.i===i)) return;
+  el.textContent = memCards[i];
+  el.classList.add('flipped');
+  memFlipped.push({i, el});
+  if(memFlipped.length === 2){
+    memLock = true;
+    const [a,b] = memFlipped;
+    if(memCards[a.i] === memCards[b.i]){
+      memMatched.add(a.i); memMatched.add(b.i);
+      a.el.classList.add('matched'); b.el.classList.add('matched');
+      memoryStatus.textContent = `Paires trouvées : ${memMatched.size/2} / 8`;
+      memFlipped = [];
+      memLock = false;
+      if(memMatched.size === memCards.length){
+        memoryStatus.textContent = 'Bravo, toutes les paires sont trouvées !';
+      }
+    } else {
+      setTimeout(()=>{
+        a.el.textContent=''; b.el.textContent='';
+        a.el.classList.remove('flipped'); b.el.classList.remove('flipped');
+        memFlipped = [];
+        memLock = false;
+      }, 700);
+    }
+  }
+}
+document.getElementById('memoryReset').addEventListener('click', memInit);
+memInit();
+
+/* ---------- CONNECT 4 ---------- */
+const c4BoardEl = document.getElementById('c4Board');
+const c4Status = document.getElementById('c4Status');
+const C4_COLS = 7, C4_ROWS = 6;
+let c4Grid, c4Turn, c4Over, c4Cells;
+function c4Init(){
+  c4Grid = Array.from({length:C4_ROWS}, ()=>Array(C4_COLS).fill(null));
+  c4Turn = 1;
+  c4Over = false;
+  c4Status.textContent = 'Au tour du joueur bleu';
+  c4BoardEl.innerHTML = '';
+  c4Cells = [];
+  for(let r=0;r<C4_ROWS;r++){
+    const rowCells = [];
+    for(let c=0;c<C4_COLS;c++){
+      const cell = document.createElement('div');
+      cell.className = 'c4-cell';
+      cell.addEventListener('click', ()=> c4Play(c));
+      c4BoardEl.appendChild(cell);
+      rowCells.push(cell);
+    }
+    c4Cells.push(rowCells);
+  }
+}
+function c4Play(col){
+  if(c4Over) return;
+  let row = -1;
+  for(let r=C4_ROWS-1;r>=0;r--){
+    if(!c4Grid[r][col]){ row = r; break; }
+  }
+  if(row === -1) return;
+  c4Grid[row][col] = c4Turn;
+  c4Cells[row][col].classList.add(c4Turn===1 ? 'p1':'p2');
+  if(c4CheckWin(row,col)){
+    c4Status.textContent = (c4Turn===1?'Le joueur bleu':'Le joueur cyan') + ' a gagné !';
+    c4Over = true;
+    return;
+  }
+  if(c4Grid.every(row=>row.every(c=>c))){
+    c4Status.textContent = 'Match nul';
+    c4Over = true;
+    return;
+  }
+  c4Turn = c4Turn === 1 ? 2 : 1;
+  c4Status.textContent = 'Au tour du joueur ' + (c4Turn===1?'bleu':'cyan');
+}
+function c4CheckWin(row,col){
+  const player = c4Grid[row][col];
+  const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+  return dirs.some(([dr,dc])=>{
+    let count = 1;
+    for(const sign of [1,-1]){
+      let r = row+dr*sign, c = col+dc*sign;
+      while(r>=0&&r<C4_ROWS&&c>=0&&c<C4_COLS&&c4Grid[r][c]===player){
+        count++; r+=dr*sign; c+=dc*sign;
+      }
+    }
+    return count>=4;
+  });
+}
+document.getElementById('c4Reset').addEventListener('click', c4Init);
+c4Init();
+</script>
+</body>
+</html>
